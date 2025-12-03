@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>春里美學 chunli asthetic | 全方位療程項目</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Noto Sans TC & Serif -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@400;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#BFA181', // 金沙色
+                        secondary: '#F5F0EB', // 米白色背景
+                        dark: '#2C2C2C', // 深灰文字
+                        accent: '#A67C52', // 深棕強調色
+                        soft: '#E8DFD8', // 柔和底色
+                    },
+                    fontFamily: {
+                        sans: ['"Noto Sans TC"', 'sans-serif'],
+                        serif: ['"Noto Serif TC"', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            scroll-behavior: smooth;
+        }
+        .serif-title {
+            font-family: 'Noto Serif TC', serif;
+        }
+        .line-clamp-3 {
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        /* Mobile Menu Transition */
+        #mobile-menu {
+            transition: max-height 0.3s ease-in-out;
+            max-height: 0;
+            overflow: hidden;
+        }
+        #mobile-menu.active {
+            max-height: 500px;
+        }
+        /* Fade transition for switching views */
+        .fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-secondary text-dark antialiased">
+
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm fixed w-full z-50 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center cursor-pointer" onclick="window.scrollTo(0,0)">
+                    <span class="serif-title text-2xl font-bold text-dark tracking-widest">春里美學</span>
+                    <span class="ml-2 text-xs text-primary border-l pl-2 border-primary tracking-widest uppercase">chunli asthetic</span>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#home" class="text-gray-600 hover:text-primary px-3 py-2 text-sm font-medium transition">首頁</a>
+                    <a href="#about" class="text-gray-600 hover:text-primary px-3 py-2 text-sm font-medium transition">關於我們</a>
+                    <a href="#services" class="text-primary font-bold border-b-2 border-primary px-3 py-2 text-sm transition">療程項目</a>
+                    <a href="#contact" class="bg-dark text-white px-5 py-2 rounded-full text-sm hover:bg-primary transition duration-300">立即預約</a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="flex items-center md:hidden">
+                    <button id="mobile-menu-btn" class="text-gray-600 hover:text-primary focus:outline-none">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Panel -->
+        <div id="mobile-menu" class="md:hidden bg-white border-t border-gray-100">
+            <div class="px-4 pt-2 pb-4 space-y-1">
+                <a href="#home" class="block text-gray-600 hover:text-primary hover:bg-gray-50 px-3 py-2 rounded-md text-base font-medium">首頁</a>
+                <a href="#about" class="block text-gray-600 hover:text-primary hover:bg-gray-50 px-3 py-2 rounded-md text-base font-medium">關於我們</a>
+                <a href="#services" class="block text-primary font-bold bg-secondary px-3 py-2 rounded-md text-base">療程項目</a>
+                <a href="#contact" class="block text-center mt-4 w-full bg-dark text-white px-5 py-3 rounded-md hover:bg-primary transition">立即預約</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div id="home" class="relative pt-32 pb-16 lg:pt-40 lg:pb-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h1 class="serif-title text-3xl md:text-5xl font-bold text-dark mb-6 tracking-wide leading-tight">
+                量身打造的<br class="md:hidden">醫學美容方案
+            </h1>
+            <p class="text-gray-500 text-base md:text-xl max-w-2xl mx-auto font-light mb-8">
+                每一次療程，都是自信的開始
+            </p>
+            <div class="flex justify-center space-x-2 text-sm text-gray-400">
+                <span>首頁</span>
+                <span>/</span>
+                <span class="text-primary">療程項目</span>
+            </div>
+        </div>
+        <div class="absolute top-10 left-0 w-40 h-40 bg-primary opacity-5 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-0 right-0 w-60 h-60 bg-accent opacity-5 rounded-full blur-3xl"></div>
+    </div>
+
+    <!-- Filter Section -->
+    <div class="bg-secondary py-4 sticky top-20 z-40 shadow-sm border-b border-gray-200 overflow-x-auto" id="filter-bar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-nowrap md:flex-wrap items-center gap-3 md:justify-center min-w-max md:min-w-0 pb-2 md:pb-0">
+                <button class="filter-btn active bg-dark text-white px-5 py-2 rounded-full text-sm whitespace-nowrap transition hover:opacity-90 shadow-sm" data-category="all">全部療程</button>
+                <button class="filter-btn bg-white text-gray-600 border border-gray-200 px-5 py-2 rounded-full text-sm whitespace-nowrap transition hover:border-primary hover:text-primary" data-category="injection">微整針劑</button>
+                <button class="filter-btn bg-white text-gray-600 border border-gray-200 px-5 py-2 rounded-full text-sm whitespace-nowrap transition hover:border-primary hover:text-primary" data-category="lift">電音波拉提</button>
+                <button class="filter-btn bg-white text-gray-600 border border-gray-200 px-5 py-2 rounded-full text-sm whitespace-nowrap transition hover:border-primary hover:text-primary" data-category="laser">雷射光療</button>
+                <button class="filter-btn bg-white text-gray-600 border border-gray-200 px-5 py-2 rounded-full text-sm whitespace-nowrap transition hover:border-primary hover:text-primary" data-category="hydro">韓妞水光槍</button>
+                <button class="filter-btn bg-white text-gray-600 border border-gray-200 px-5 py-2 rounded-full text-sm whitespace-nowrap transition hover:border-primary hover:text-primary" data-category="iv">營養點滴</button>
+            </div>
+        </div>
+    </div
+
+    <!-- Services Section -->
+    <section id="services" class="py-12 md:py-20 bg-white min-h-screen">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Category Overview (Show only when 'all' is selected) -->
+            <div id="category-overview" class="fade-in grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Category 1: Injection -->
+                <div class="group relative h-80 rounded-2xl overflow-hidden cursor-pointer shadow-lg" onclick="filterByCategory('injection')">
+                    <img src="https://lh3.googleusercontent.com/d/1CQEWcuTOTrLR7cDP9sl9E9qePjjlDmUI" alt="微整針劑" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 p-8 text-white">
+                        <span class="block text-primary text-sm font-bold tracking-widest mb-2">INJECTION</span>
+                        <h3 class="serif-title text-3xl font-bold mb-2">微整針劑</h3>
+                        <p class="text-gray-300 text-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300 transform translate-y-2 group-hover:translate-y-0">
+                            精雕細琢，還原青春輪廓。包含玻尿酸、肉毒桿菌、膠原蛋白增生劑等。
+                        </p>
+                        <div class="mt-4 flex items-center text-primary text-sm font-medium opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-100">
+                            查看療程 <i class="fas fa-arrow-right ml-2"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Category 2: Lift -->
+                <div class="group relative h-80 rounded-2xl overflow-hidden cursor-pointer shadow-lg" onclick="filterByCategory('lift')">
+                    <img src="https://lh3.googleusercontent.com/d/1YRfd81VH_HtWoejj9R8gmaovvZvjoHHE" alt="電音波拉提" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 p-8 text-white">
+                        <span class="block text-primary text-sm font-bold tracking-widest mb-2">LIFTING</span>
+                        <h3 class="serif-title text-3xl font-bold mb-2">電音波拉提</h3>
+                        <p class="text-gray-300 text-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300 transform translate-y-2 group-hover:translate-y-0">
+                            非侵入式緊膚首選。鳳凰電波、海芙音波，對抗地心引力，重現V臉線條。
+                        </p>
+                        <div class="mt-4 flex items-center text-primary text-sm font-medium opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-100">
+                            查看療程 <i class="fas fa-arrow-right ml-2"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Category 3: Laser -->
+                <div class="group relative h-80 rounded-2xl overflow-hidden cursor-pointer shadow-lg" onclick="filterByCategory('laser')">
+                    <img src="https://lh3.googleusercontent.com/d/1tHANqbg5pbWbP-JP-R4egTgr6W22yHF6" alt="雷射光療" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 p-8 text-white">
+                        <span class="block text-primary text-sm font-bold tracking-widest mb-2">LASER</span>
+                        <h3 class="serif-title text-3xl font-bold mb-2">雷射光療</h3>
+                        <p class="text-gray-300 text-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300 transform translate-y-2 group-hover:translate-y-0">
+                            改善斑點、毛孔與膚色不均。皮秒雷射、除毛雷射，打造淨白無瑕肌。
+                        </p>
+                        <div class="mt-4 flex items-center text-primary text-sm font-medium opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-100">
+                            查看療程 <i class="fas fa-arrow-right ml-2"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Category 4: Hydro -->
+                <div class="group relative h-80 rounded-2xl overflow-hidden cursor-pointer shadow-lg" onclick="filterByCategory('hydro')">
+                    <img src="https://lh3.googleusercontent.com/d/1MRRnCyptwIwFKKAyLLLWvMC0dNqEtjAs" alt="韓妞水光槍" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 p-8 text-white">
+                        <span class="block text-primary text-sm font-bold tracking-widest mb-2">HYDRO INJECTOR</span>
+                        <h3 class="serif-title text-3xl font-bold mb-2">韓妞水光槍</h3>
+                        <p class="text-gray-300 text-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300 transform translate-y-2 group-hover:translate-y-0">
+                            深層補水，肌膚喝飽水。PDRN、保濕、美白配方，打造透亮水煮蛋肌。
+                        </p>
+                        <div class="mt-4 flex items-center text-primary text-sm font-medium opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-100">
+                            查看療程 <i class="fas fa-arrow-right ml-2"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Category 5: IV Drip -->
+                <div class="group relative h-80 rounded-2xl overflow-hidden cursor-pointer shadow-lg md:col-span-2 lg:col-span-1" onclick="filterByCategory('iv')">
+                    <img src="https://lh3.googleusercontent.com/d/1wwbSCXD8pvOmcQY8bsGvqnwv3cJX3l4c" alt="營養點滴" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 p-8 text-white">
+                        <span class="block text-primary text-sm font-bold tracking-widest mb-2">IV DRIP</span>
+                        <h3 class="serif-title text-3xl font-bold mb-2">營養點滴</h3>
+                        <p class="text-gray-300 text-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300 transform translate-y-2 group-hover:translate-y-0">
+                            由內而外的調理。美白、抗老、護肝點滴，補充身體所需能量與營養。
+                        </p>
+                        <div class="mt-4 flex items-center text-primary text-sm font-medium opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-100">
+                            查看療程 <i class="fas fa-arrow-right ml-2"></i>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Service Details Grid (Hidden by default, shown when specific category is selected) -->
+            <div id="service-grid" class="hidden grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- === 針劑類 (Injectables) === -->
+                <!-- 4D童顏 -->
+                <div class="group bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 flex flex-col" data-category="injection">
+                    <div class="relative h-56 overflow-hidden">
+                        <img src="" alt="4D童顏" class="w-full h-full object-contain bg-gray-50 p-4 transition duration-700 group-hover:scale-105">
+                        <span class="absolute top-4 left-4 bg-accent text-white text-xs px-3 py-1 rounded-full">微整針劑</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h3 class="serif-title text-xl font-bold text-dark mb-2">4D童顏 (Sculptra)</h3>
+                        <p class="text-gray-500 text-sm mb-4 line-clamp-3">聚左旋乳酸 (PLLA)，能刺激自體膠原蛋白增生，效果自然漸進，改善臉部凹陷與皺紋。</p>
+                        <div class="mt-auto space-y-3">
+                            <div class="flex items-start text-xs">
+                                <span class="bg-gray-100 text-gray-600 px-2 py-0.5 rounded mr-2 shrink-0">適合對象</span>
+                                <span class="text-gray-500">膠原蛋白流失、雙頰凹陷、法令紋深者。</span>
+                            </div>
+                            <div class="flex items-start text-xs">
+                                <span class="bg-gray-100 text-gray-600 px-2 py-0.5 rounded mr-2 shrink-0">施打位置</span>
+                                <span class="text-gray-500">太陽穴、蘋果肌、臉頰、法令紋、木偶紋。</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 韓國新童妍 -->
+                <div class="group bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 flex flex-col" data-category="injection">
+                    <div class="relative h-56 overflow-hidden">
+                        <img src="" alt="韓國新童妍" class="w-full h-full object-contain bg-gray-50 p-4 transition duration-700 group-hover:scale-105">
+                        <span class="absolute top-4 left-4 bg-accent text-white text-xs px-3 py-1 rounded-full">微整針劑</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h3 class="serif-title text-xl font-bold text-dark mb-2">韓國新童妍 (AestheFill)</h3>
+                        <p class="text-gray-500 text-sm mb-4 line-clamp-3">又稱精靈針，結合了立即填充與刺激膠原蛋白生長的雙重效果，專為東方人臉型設計。</p>
+                        <div class="mt-auto space-y-3">
+                            <div class="flex items-start text-xs">
+                                <span class="bg-gray-100 text-gray-600 px-2 py-0.5 rounded mr-2 shrink-0">適合對象</span>
+                                <span class="text-gray-500">希望立即見效且維持長效、臉部輪廓不平整者。</span>
+                            </div>
+                            <div class="flex items-start text-xs">
+                                <span class="bg-gray-100 text-gray-600 px-2 py-0.5 rounded mr-2 shrink-0">施打位置</span>
+                                <span class="text-gray-500">額頭、夫妻宮、蘋果肌、臉頰凹陷處。</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 精靈針 -->
+                <div class="group bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 flex flex-col" data-category="injection">
+                    <div class="relative h-56 overflow-hidden">
+                        <img src="" alt="精靈針" class="w-full h-full object-contain bg-gray-50 p-4 transition duration-700 group-hover:scale-105">
+                        <span class="absolute top-4 left-4 bg-accent text-white text-xs px-3 py-1 rounded-full">微整針劑</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h3 class="serif-title text-xl font-bold text-dark mb-2">精靈針 (Ellansé)</h3>
+                        <p class="text-gray-500 text-sm mb-4 line-clamp-3">俗稱少女針，擁有CMC凝膠載體提供立即支撐，PCL微球持續刺激膠原，效果持久且自然。</p>
+                        <div class="mt-auto space-y-3">
+                            <div class="flex items-start text-xs">
+                                <span class="bg-gray-100 text-gray-600 px-2 py-0.5 rounded mr-2 shrink-0">適合對象</span>
+                                <span class="text-gray-500">想要立即填補凹陷、塑形力要求較高者。</span>
+                            </div>
+                            <div class="flex items-start text-xs">
+                                <span class="bg-gray-100 text-gray-600 px-2 py-0.5 rounded mr-2 shrink-0">施打位置</span>
+                                <span class="text-gray-500">額頭、鼻子、下巴、法令紋、蘋果肌。</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 熊貓針 -->
+                <div class="group bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 flex flex-col" data-category="injection">
+                    <div class="relative h-56 overflow-hidden">
+                        <img src="" alt="熊貓針" class="w-full h-full object-contain bg-gray-50 p-4 transition duration-700 group-hover:scale-105">
+                        <span class="absolute top-4 left-4 bg-accent text-white text-xs px-3 py-1 rounded-full">微整針劑</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h3 class="serif-title text-xl font-bold text-dark mb-2">熊貓針 (Teosyal)</h3>
+                        <p class="text-gray-500 text-sm mb-4 line-clamp-3">專為眼周設計的玻尿酸，含半胱胺酸等亮白成分，不只填補淚溝，還能淡化黑眼圈色素。</p>
+                        <div class="mt-auto space-y-3">
+                            <div class="flex items-start text-xs">
+                                <span class="bg-gray-100 text-gray-600 px-2 py-0.5 rounded mr-2 shrink-0">適合對象</span>
+                                <span class="text-gray-500">結構型黑眼圈、淚溝凹陷、眼下細紋困擾者。</span>
+                            </div>
+                            <div class="flex items-start text-xs">
+                                <span class="bg-gray-100 text-gray-600 px-2 py-0.5 rounded mr-2 shrink-0">施打位置</span>
+                                <span class="text-gray-500">眼周、淚溝、眼下區域。</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 瑞斯朗女神動態 -->
+                <div class="group bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 flex flex-col" data-category="injection">
+                    <div class="relative h-56 overflow-hidden">
+                        <img src="" alt="女神動態玻尿酸" class="w-full h-full object-contain bg-gray-50 p-4 transition duration-700 group-hover:scale-105">
+                        <span class="absolute top-4 left-4 bg-accent text-white text-xs px-3 py-1 rounded-full">微整針劑</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h3 class="serif-title text-xl font-bold text-dark mb-2">瑞斯朗女神動態 (OBT)</h3>
+                        <p class="text-gray-500 text-sm mb-4 line-clamp-3">OBT動態平衡技術，使玻尿酸能跟隨表情肌肉律動，效果自然不僵硬，宛如天生。</p>
+                        <div class="mt-auto space-y-3">
+                            <div class="flex items-start text-xs">
+                                <span class="bg-gray-100 text-gray-600 px-2 py-0.5 rounded mr-2 shrink-0">適合對象</span>
+                                <span class="text-gray-500">重視表情自然度、動態紋路明顯者。</span>
+                            </div>
+                            <div class="flex items-start text-xs">
+                                <span class="bg-gray-100 text-gray-600 px-2 py-0.5 rounded mr-2 shrink-0">施打位置</span>
+                                <span class="text-gray-500">法令紋、木偶紋、臉頰、嘴唇。</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 仙女玻尿酸 -->
+                <div class="group bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 flex flex-col" data-category="injection">
+                    <div class="relative h-56 overflow-hidden">
+                        <img src="" alt="仙女玻尿酸" class="w-full h-full object-contain bg-gray-50 p-4 transition duration-700 group-hover:scale-105">
+                        <span class="absolute top-4 left-4 bg-accent text-white text-xs px-3 py-1 rounded-full">微整針劑</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h3 class="serif-title text-xl font-bold text-dark mb-2">仙女玻尿酸 (VIVACY)</h3>
+                        <p class="text-gray-500 text-sm mb-4 line-clamp-3">來自法國的第三代玻尿酸，含甘露醇抗氧化劑，維持時間更長，不易吸水腫脹。</p>
+                        <div class="mt-auto space-y-3">
+                            <div class="flex items-start text-xs">
+                                <span class="bg-gray-100 text-gray-600 px-2 py-0.5 rounded mr-2 shrink-0">適合對象</span>
+                                <span class="text-gray-500">怕術後水腫、追求精緻立體五官者。</span>
+                            </div>
+                            <div class="flex items-start text-xs">
+                                <span class="bg-gray-100 text-gray-600 px-2 py-0.5 rounded mr-2 shrink-0">施打位置</span>
+                                <span class="text-gray-500">鼻子山根、下巴塑形、深層支撐。</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 喬亞登 -->
+                <div class="group bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 flex flex-col" data-category="injection">
+                    <div class="relative h-56 overflow-hidden">
+                        <img src="" alt="喬亞登" class="w-full h-full object-contain bg-gray-50 p-4 transition duration-700 group-hover:scale-105">
+                        <span class="absolute top-4 left-4 bg-accent text-white text-xs px-3 py-1 rounded-full">微整針劑</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h3 class="serif-title text-xl font-bold text-dark mb-2">喬亞登 (Juvederm)</h3>
+                        <p class="text-gray-500 text-sm mb-4 line-clamp-3">美國原廠凝膠型玻尿酸，質地柔順、融合度高，具有優異的支撐力與持久度。</p>
+                        <div class="mt-auto space-y-3">
+                            <div class="flex items-start text-xs">
+                                <span class="bg-gray-100 text-gray-600 px-2 py-0.5 rounded mr-2 shrink-0">適合對象</span>
+                                <span class="text-gray-500">全臉各部位填充需求、追求高品質長效者。</span>
+                            </div>
+                            <div class="flex items-start text-xs">
+                                <span class="bg-gray-100 text-gray-600 px-2 py-0.5 rounded mr-2 shrink-0">施打位置</span>
+                                <span class="text-gray-500">太陽穴、蘋果肌、法令紋、下巴、唇部。</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 保妥適肉毒 -->
+                <div class="group bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 flex flex-col" data-category="injection">
+                    <div class="relative h-56 overflow-hidden">
+                        <img src="" alt="保妥適" class="w-full h-full object-contain bg-gray-50 p-4 transition duration-700 group-hover:scale-105">
+                        <span class="absolute top-4 left-4 bg-accent text-white text-xs px-3 py-1 rounded-full">微整針劑</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h3 class="serif-title text-xl font-bold text-dark mb-2">保妥適 (Botox)</h3>
+                        <p class="text-gray-500 text-sm mb-4 line-clamp-3">全球知名品牌，擴散範圍精準，適合精細部位除皺與肌肉放鬆。</p>
+                        <div class="mt-auto space-y-3">
+                            <div class="flex items-start text-xs">
+                                <span class="bg-gray-100 text-gray-600 px-2 py-0.5 rounded mr-2 shrink-0">適合對象</span>
+                                <span class="text-gray-500">動態皺紋明顯、咀嚼肌肥大、追求精準效果者。</span>
+                            </div>
+                            <div class="flex items-start text-xs">
+                                <span class="bg-gray-100 text-gray-600 px-2 py-0.5 rounded mr-2 shrink-0">施打位置</span>
+                                <span class="text-gray-500">抬頭紋、魚尾紋、皺眉紋、咀嚼肌(瘦小臉)。</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 奇蹟肉毒 -->
+                <div class="group bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 flex flex-col" data-category="injection">
+                    <div class="relative h-56 overflow-hidden">
+                        <img src="" alt="奇蹟肉毒" class="w-full h-full object-contain bg-gray-50 p-4 transition duration-700 group-hover:scale-105">
+                        <span class="absolute top-4 left-4 bg-accent text-white text-xs px-3 py-1 rounded-full">微整針劑</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h3 class="serif-title text-xl font-bold text-dark mb-2">奇蹟肉毒 (Letybo/Miracle)</h3>
+                        <p class="text-gray-500 text-sm mb-4 line-clamp-3">韓國市佔率極高的肉毒品牌，CP值高，適合大範圍肌肉放鬆與除皺。</p>
+                        <div class="mt-auto space-y-3">
+                            <div class="flex items-start text-xs">
+                                <span class="bg-gray-100 text-gray-600 px-2 py-0.5 rounded mr-2 shrink-0">適合對象</span>
+                                <span class="text-gray-500">小資族群、肩膀僵硬(瘦肩)、蘿蔔腿改善。</span>
+                            </div>
+                            <div class="flex items-start text-xs">
+                                <span class="bg-gray-100 text-gray-600 px-2 py-0.5 rounded mr-2 shrink-0">施打位置</span>
+                                <span class="text-gray-500">咀嚼肌、斜方肌(肩頸)、小腿肌、動態紋。</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 倍克脂 消脂針 -->
+                <div class="group bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 flex flex-col" data-category="injection">
+                    <div class="relative h-56 overflow-hidden">
+                        <img src="" alt="消脂針" class="w-full h-full object-contain bg-gray-50 p-4 transition duration-700 group-hover:scale-105">
+                        <span class="absolute top-4 left-4 bg-accent text-white text-xs px-3 py-1 rounded-full">微整針劑</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h3 class="serif-title text-xl font-bold text-dark mb-2">倍克脂 消脂針 (Belkyra)</h3>
+                        <p class="text-gray-500 text-sm mb-4 line-clamp-3">美國FDA核准的雙下巴溶脂針劑，能破壞脂肪細胞膜，達到永久性的脂肪減少。</p>
+                        <div class="mt-auto space-y-3">
+                            <div class="flex items-start text-xs">
+                                <span class="bg-gray-100 text-gray-600 px-2 py-0.5 rounded mr-2 shrink-0">適合對象</span>
+                                <span class="text-gray-500">雙下巴明顯、下顎線條模糊、不想動手術抽脂者。</span>
+                            </div>
+                            <div class="flex items-start text-xs">
+                                <span class="bg-gray-100 text-gray-600 px-2 py-0.5 rounded mr-2 shrink-0">施打位置</span>
+                                <span class="text-gray-500">雙下巴 (頦下脂肪)。</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- === 電音波 (Radiofrequency/Ultrasound) === -->
+                <!-- 第四代 海芙媚必提 -->
+                <div class="group bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 flex flex-col" data-category="lift">
+                    <div class="relative h-56 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?q=80&w=2053&auto=format&fit=crop" alt="海芙媚必提" class="w-full h-full object-cover transition duration-700 group-hover:scale-105">
+                        <span class="absolute top-4 left-4 bg-indigo-500 text-white text-xs px-3 py-1 rounded-full">電音波拉提</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h3 class="serif-title text-xl font-bold text-dark mb-2">第四代 海芙媚必提 (Ultraformer MPT)</h3>
+                        <p class="text-gray-500 text-sm mb-4 line-clamp-3">最新一代海芙音波，MPT微脈衝技術，擊發速度更快、痛感更低，提供點狀與線狀雙模式輸出。</p>
+                        <div class="mt-auto space-y-3">
+                            <div class="flex items-start text-xs">
+                                <span class="bg-gray-100 text-gray-600 px-2 py-0.5 rounded mr-2 shrink-0">適合對象</span>
+                                <span class="text-gray-500">怕痛、追求V臉緊緻、想改善雙下巴與身體鬆弛者。</span>
+                            </div>
+                            <div class="flex items-start text-xs">
+                                <span class="bg-gray-100 text-gray-600 px-2 py-0.5 rounded mr-2 shrink-0">施打位置</span>
+                                <span class="text-gray-500">全臉、雙下巴、腹部、大腿、手臂。</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                 <!-- 第三代 海芙音波 -->
+                 <div class="group bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 flex flex-col" data-category="lift">
+                    <div class="relative h-56 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?q=80&w=2070&auto=format&fit=crop" alt="海芙音波" class="w-full h-full object-cover transition duration-700 group-hover:scale-105">
+                        <span class="absolute top-4 left-4 bg-indigo-500 text-white text-xs px-3 py-1 rounded-full">電音波拉提</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h3 class="serif-title text-xl font-bold text-dark mb-2">第三代 海芙音波 (Ultraformer III)</h3>
+                        <p class="text-gray-500 text-sm mb-4 line-clamp-3">經典音波拉提機種，擁有多種探頭深度，能針對不同層次的肌膚與脂肪層進行拉提。</p>
+                        <div class="mt-auto space-y-3">
+                            <div class="flex items-start text-xs">
+                                <span class="bg-gray-100 text-gray-600 px-2 py-0.5 rounded mr-2 shrink-0">適合對象</span>
+                                <span class="text-gray-500">臉部鬆垮、輪廓線不明顯、身體局部雕塑。</span>
+                            </div>
+                            <div class="flex items-start text-xs">
+                                <span class="bg-gray-100 text-gray-600 px-2 py-0.5 rounded mr-2 shrink-0">施打位置</span>
+                                <span class="text-gray-500">全臉、眼周、頸部、身體各部位。</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 鳳凰電波 -->
+                <div class="group bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 flex flex-col" data-category="lift">
+                    <div class="relative h-56 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?q=80&w=2070&auto=format&fit=crop" alt="鳳凰電波" class="w-full h-full object-cover transition duration-700 group-hover:scale-105">
+                        <span class="absolute top-4 left-4 bg-indigo-500 text-white text-xs px-3 py-1 rounded-full">電音波拉提</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h3 class="serif-title text-xl font-bold text-dark mb-2">鳳凰電波 (Thermage FLX)</h3>
+                        <p class="text-gray-500 text-sm mb-4 line-clamp-3">單極電波領導品牌，3D立體加熱真皮層，立即緊緻並啟動膠原蛋白新生，效果可維持一年以上。</p>
+                        <div class="mt-auto space-y-3">
+                            <div class="flex items-start text-xs">
+                                <span class="bg-gray-100 text-gray-600 px-2 py-0.5 rounded mr-2 shrink-0">適合對象</span>
+                                <span class="text-gray-500">全臉鬆弛、嬰兒肥、眼皮鬆弛、皺紋明顯者。</span>
+                            </div>
+                            <div class="flex items-start text-xs">
+                                <span class="bg-gray-100 text-gray-600 px-2 py-0.5 rounded mr-2 shrink-0">施打位置</span>
+                                <span class="text-gray-500">全臉、眼周(碧眼探頭)、身體。</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 十倍電波 -->
+                <div class="group bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 flex flex-col" data-category="lift">
+                    <div class="relative h-56 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?q=80&w=2070&auto=format&fit=crop" alt="十倍電波" class="w-full h-full object-cover transition duration-700 group-hover:scale-105">
+                        <span class="absolute top-4 left-4 bg-indigo-500 text-white text-xs px-3 py-1 rounded-full">電音波拉提</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h3 class="serif-title text-xl font-bold text-dark mb-2">十倍電波 (10Therma)</h3>
+                        <p class="text-gray-500 text-sm mb-4 line-clamp-3">新一代單極電波，擁有更大的探頭面積與能量，治療時間縮短，提供高CP值的緊膚選擇。</p>
+                        <div class="mt-auto space-y-3">
+                            <div class="flex items-start text-xs">
+                                <span class="bg-gray-100 text-gray-600 px-2 py-0.5 rounded mr-2 shrink-0">適合對象</span>
+                                <span class="text-gray-500">想嘗試電波拉提但預算有限、全臉緊緻需求者。</span>
+                            </div>
+                            <div class="flex items-start text-xs">
+                                <span class="bg-gray-100 text-gray-600 px-2 py-0.5 rounded mr-2 shrink-0">施打位置</span>
+                                <span class="text-gray-500">全臉、頸部、身體鬆弛部位。</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- oligio x 超玩美電波 -->
+                <div class="group bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 flex flex-col" data-category="lift">
+                    <div class="relative h-56 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?q=80&w=2070&auto=format&fit=crop" alt="玩美電波" class="w-full h-full object-cover transition duration-700 group-hover:scale-105">
+                        <span class="absolute top-4 left-4 bg-indigo-500 text-white text-xs px-3 py-1 rounded-full">電音波拉提</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h3 class="serif-title text-xl font-bold text-dark mb-2">oligio X 超玩美電波</h3>
+                        <p class="text-gray-500 text-sm mb-4 line-clamp-3">韓系電波代表，針對亞洲肌膚設計，搭載冷卻系統與減痛科技，舒適度極佳。</p>
+                        <div class="mt-auto space-y-3">
+                            <div class="flex items-start text-xs">
+                                <span class="bg-gray-100 text-gray-600 px-2 py-0.5 rounded mr-2 shrink-0">適合對象</span>
+                                <span class="text-gray-500">極度怕痛、想要定期保養維持緊緻度者。</span>
+                            </div>
+                            <div class="flex items-start text-xs">
+                                <span class="bg-gray-100 text-gray-600 px-2 py-0.5 rounded mr-2 shrink-0">施打位置</span>
+                                <span class="text-gray-500">全臉、眼周、頸部。</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- onda pro 昂達超微波 -->
+                <div class="group bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 flex flex-col" data-category="lift">
+                    <div class="relative h-56 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1519823551278-64ac92734fb1?q=80&w=2074&auto=format&fit=crop" alt="昂達超微波" class="w-full h-full object-cover transition duration-700 group-hover:scale-105">
+                        <span class="absolute top-4 left-4 bg-indigo-500 text-white text-xs px-3 py-1 rounded-full">電音波拉提</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h3 class="serif-title text-xl font-bold text-dark mb-2">ONDA PRO 昂達超微波</h3>
+                        <p class="text-gray-500 text-sm mb-4 line-clamp-3">利用微波熱能科技，針對皮下脂肪層加熱，同時達到「溶解脂肪」與「緊緻肌膚」雙重功效。</p>
+                        <div class="mt-auto space-y-3">
+                            <div class="flex items-start text-xs">
+                                <span class="bg-gray-100 text-gray-600 px-2 py-0.5 rounded mr-2 shrink-0">適合對象</span>
+                                <span class="text-gray-500">局部脂肪堆積且伴隨皮膚鬆弛者 (如蝴蝶袖、雙下巴)。</span>
+                            </div>
+                            <div class="flex items-start text-xs">
+                                <span class="bg-gray-100 text-gray-600 px-2 py-0.5 rounded mr-2 shrink-0">施打位置</span>
+                                <span class="text-gray-500">雙下巴、腹部、側腰、大腿、手臂。</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- forma v 蝴蝶電波 -->
+                <div class="group bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 flex flex-col" data-category="lift">
+                    <div class="relative h-56 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?q=80&w=2070&auto=format&fit=crop" alt="蝴蝶電波" class="w-full h-full object-cover transition duration-700 group-hover:scale-105">
+                        <span class="absolute top-4 left-4 bg-pink-400 text-white text-xs px-3 py-1 rounded-full">私密保養</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h3 class="serif-title text-xl font-bold text-dark mb-2">Forma V 蝴蝶電波</h3>
+                        <p class="text-gray-500 text-sm mb-4 line-clamp-3">針對女性私密處設計的保養電波，改善陰道鬆弛、乾澀與外陰部外觀，提升自信與生活品質。</p>
+                        <div class="mt-auto space-y-3">
+                            <div class="flex items-start text-xs">
+                                <span class="bg-gray-100 text-gray-600 px-2 py-0.5 rounded mr-2 shrink-0">適合對象</span>
+                                <span class="text-gray-500">產後陰道鬆弛、漏尿困擾、私密處乾澀暗沉者。</span>
+                            </div>
+                            <div class="flex items-start text-xs">
+                                <span class="bg-gray-100 text-gray-600 px-2 py-0.5 rounded mr-2 shrink-0">施打位置</span>
+                                <span class="text-gray-500">私密處內外陰部。</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- === 雷射光療 (Laser) === -->
+                <!-- 4D 皮秒雷射 -->
+                <div class="group bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 flex flex-col" data-category="laser">
+                    <div class="relative h-56 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1552693673-1bf958298935?q=80&w=2073&auto=format&fit=crop" alt="皮秒雷射" class="w-full h-full object-cover transition duration-700 group-hover:scale-105">
+                        <span class="absolute top-4 left-4 bg-primary text-white text-xs px-3 py-1 rounded-full">雷射光療</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h3 class="serif-title text-xl font-bold text-dark mb-2">4D 皮秒雷射 (Pico Laser)</h3>
+                        <p class="text-gray-500 text-sm mb-4 line-clamp-3">利用光震波原理震碎黑色素，搭配蜂巢透鏡可刺激膠原蛋白，改善凹疤與毛孔，恢復期短。</p>
+                        <div class="mt-auto space-y-3">
+                            <div class="flex items-start text-xs">
+                                <span class="bg-gray-100 text-gray-600 px-2 py-0.5 rounded mr-2 shrink-0">適合對象</span>
+                                <span class="text-gray-500">雀斑曬斑、痘疤凹洞、刺青、膚色不均者。</span>
+                            </div>
+                            <div class="flex items-start text-xs">
+                                <span class="bg-gray-100 text-gray-600 px-2 py-0.5 rounded mr-2 shrink-0">施打位置</span>
+                                <span class="text-gray-500">全臉、背部痘疤、刺青部位。</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 海神除毛 -->
+                <div class="group bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 flex flex-col" data-category="laser">
+                    <div class="relative h-56 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1581594693702-fbdc51b2763b?q=80&w=2070&auto=format&fit=crop" alt="海神除毛" class="w-full h-full object-cover transition duration-700 group-hover:scale-105">
+                        <span class="absolute top-4 left-4 bg-primary text-white text-xs px-3 py-1 rounded-full">雷射光療</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h3 class="serif-title text-xl font-bold text-dark mb-2">海神除毛 (Poseidon)</h3>
+                        <p class="text-gray-500 text-sm mb-4 line-clamp-3">結合三種雷射波長，能針對不同粗細毛髮與膚色進行治療，專利冷卻系統讓過程幾近無痛。</p>
+                        <div class="mt-auto space-y-3">
+                            <div class="flex items-start text-xs">
+                                <span class="bg-gray-100 text-gray-600 px-2 py-0.5 rounded mr-2 shrink-0">適合對象</span>
+                                <span class="text-gray-500">體毛旺盛、不想頻繁刮毛、擔心毛囊炎者。</span>
+                            </div>
+                            <div class="flex items-start text-xs">
+                                <span class="bg-gray-100 text-gray-600 px-2 py-0.5 rounded mr-2 shrink-0">施打位置</span>
+                                <span class="text-gray-500">腋下、手腳、私密處(VIO)、鬍渣。</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ILIB 氦氖雷射 -->
+                <div class="group bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 flex flex-col" data-category="laser">
+                    <div class="relative h-56 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?q=80&w=2080&auto=format&fit=crop" alt="靜脈雷射" class="w-full h-full object-cover transition duration-700 group-hover:scale-105">
+                        <span class="absolute top-4 left-4 bg-red-500 text-white text-xs px-3 py-1 rounded-full">機能保養</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h3 class="serif-title text-xl font-bold text-dark mb-2">ILIB 氦氖雷射 (靜脈雷射)</h3>
+                        <p class="text-gray-500 text-sm mb-4 line-clamp-3">利用低能量雷射光導入血液，猶如幫血液做日光浴，促進新陳代謝、調節免疫力與改善睡眠。</p>
+                        <div class="mt-auto space-y-3">
+                            <div class="flex items-start text-xs">
+                                <span class="bg-gray-100 text-gray-600 px-2 py-0.5 rounded mr-2 shrink-0">適合對象</span>
+                                <span class="text-gray-500">長期疲勞、睡眠品質差、免疫力低下、術後修復。</span>
+                            </div>
+                            <div class="flex items-start text-xs">
+                                <span class="bg-gray-100 text-gray-600 px-2 py-0.5 rounded mr-2 shrink-0">施打位置</span>
+                                <span class="text-gray-500">手臂靜脈注射。</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- === 韓妞水光槍 (Hydro Injector) === -->
+                
+                <!-- PDRN 修復水光 -->
+                <div class="group bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 flex flex-col" data-category="hydro">
+                    <div class="relative h-56 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1556228552-523cd11414ee?q=80&w=1974&auto=format&fit=crop" alt="PDRN水光" class="w-full h-full object-cover transition duration-700 group-hover:scale-105">
+                        <span class="absolute top-4 left-4 bg-cyan-500 text-white text-xs px-3 py-1 rounded-full">韓妞水光</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h3 class="serif-title text-xl font-bold text-dark mb-2">PDRN 修復水光</h3>
+                        <p class="text-gray-500 text-sm mb-4 line-clamp-3">富含鮭魚DNA萃取物(PDRN)，具有強大的細胞修復與抗炎能力，能強化肌膚屏障。</p>
+                        <div class="mt-auto space-y-3">
+                            <div class="flex items-start text-xs">
+                                <span class="bg-gray-100 text-gray-600 px-2 py-0.5 rounded mr-2 shrink-0">適合對象</span>
+                                <span class="text-gray-500">敏感肌、酒糟肌、雷射術後修復、泛紅。</span>
+                            </div>
+                            <div class="flex items-start text-xs">
+                                <span class="bg-gray-100 text-gray-600 px-2 py-0.5 rounded mr-2 shrink-0">施打位置</span>
+                                <span class="text-gray-500">全臉真皮層注射。</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 白瓷水光 -->
+                <div class="group bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 flex flex-col" data-category="hydro">
+                    <div class="relative h-56 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1616683693504-3ea7e9ad6fec?q=80&w=1974&auto=format&fit=crop" alt="白瓷水光" class="w-full h-full object-cover transition duration-700 group-hover:scale-105">
+                        <span class="absolute top-4 left-4 bg-cyan-500 text-white text-xs px-3 py-1 rounded-full">韓妞水光</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h3 class="serif-title text-xl font-bold text-dark mb-2">PDRN 白瓷水光</h3>
+                        <p class="text-gray-500 text-sm mb-4 line-clamp-3">結合保濕與提亮成分，改善肌膚暗沉與蠟黃，打造如白瓷般細緻透亮的肌膚質感。</p>
+                        <div class="mt-auto space-y-3">
+                            <div class="flex items-start text-xs">
+                                <span class="bg-gray-100 text-gray-600 px-2 py-0.5 rounded mr-2 shrink-0">適合對象</span>
+                                <span class="text-gray-500">膚色黯沉、蠟黃、氣色不佳者。</span>
+                            </div>
+                            <div class="flex items-start text-xs">
+                                <span class="bg-gray-100 text-gray-600 px-2 py-0.5 rounded mr-2 shrink-0">施打位置</span>
+                                <span class="text-gray-500">全臉真皮層注射。</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 極致真水 -->
+                <div class="group bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 flex flex-col" data-category="hydro">
+                    <div class="relative h-56 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1515688594390-b649af70d282?q=80&w=2006&auto=format&fit=crop" alt="保濕水光" class="w-full h-full object-cover transition duration-700 group-hover:scale-105">
+                        <span class="absolute top-4 left-4 bg-cyan-500 text-white text-xs px-3 py-1 rounded-full">韓妞水光</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h3 class="serif-title text-xl font-bold text-dark mb-2">極致真水保濕</h3>
+                        <p class="text-gray-500 text-sm mb-4 line-clamp-3">使用高濃度小分子玻尿酸，直接將水分鎖進真皮層，解決塗抹保養品無法達到的深層保濕。</p>
+                        <div class="mt-auto space-y-3">
+                            <div class="flex items-start text-xs">
+                                <span class="bg-gray-100 text-gray-600 px-2 py-0.5 rounded mr-2 shrink-0">適合對象</span>
+                                <span class="text-gray-500">極度乾燥、脫皮、妝感不服貼者。</span>
+                            </div>
+                            <div class="flex items-start text-xs">
+                                <span class="bg-gray-100 text-gray-600 px-2 py-0.5 rounded mr-2 shrink-0">施打位置</span>
+                                <span class="text-gray-500">全臉真皮層注射。</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 美白祛黑 -->
+                <div class="group bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 flex flex-col" data-category="hydro">
+                    <div class="relative h-56 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1596472244973-4556a3120155?q=80&w=2070&auto=format&fit=crop" alt="美白水光" class="w-full h-full object-cover transition duration-700 group-hover:scale-105">
+                        <span class="absolute top-4 left-4 bg-cyan-500 text-white text-xs px-3 py-1 rounded-full">韓妞水光</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h3 class="serif-title text-xl font-bold text-dark mb-2">美白祛黑水光</h3>
+                        <p class="text-gray-500 text-sm mb-4 line-clamp-3">添加傳明酸、維他命C等美白成分，抑制黑色素生成，淡化斑點與痘印。</p>
+                        <div class="mt-auto space-y-3">
+                            <div class="flex items-start text-xs">
+                                <span class="bg-gray-100 text-gray-600 px-2 py-0.5 rounded mr-2 shrink-0">適合對象</span>
+                                <span class="text-gray-500">曬後修復、斑點明顯、膚色不均者。</span>
+                            </div>
+                            <div class="flex items-start text-xs">
+                                <span class="bg-gray-100 text-gray-600 px-2 py-0.5 rounded mr-2 shrink-0">施打位置</span>
+                                <span class="text-gray-500">全臉真皮層注射。</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 除皺拉提 -->
+                <div class="group bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 flex flex-col" data-category="hydro">
+                    <div class="relative h-56 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1596704017254-9b121068fb31?q=80&w=2070&auto=format&fit=crop" alt="除皺水光" class="w-full h-full object-cover transition duration-700 group-hover:scale-105">
+                        <span class="absolute top-4 left-4 bg-cyan-500 text-white text-xs px-3 py-1 rounded-full">韓妞水光</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h3 class="serif-title text-xl font-bold text-dark mb-2">除皺拉提水光</h3>
+                        <p class="text-gray-500 text-sm mb-4 line-clamp-3">加入微量肉毒桿菌素，能收縮毛孔、撫平細紋，並達到輕微的拉提緊緻效果。</p>
+                        <div class="mt-auto space-y-3">
+                            <div class="flex items-start text-xs">
+                                <span class="bg-gray-100 text-gray-600 px-2 py-0.5 rounded mr-2 shrink-0">適合對象</span>
+                                <span class="text-gray-500">毛孔粗大、全臉細紋多、肌膚鬆弛者。</span>
+                            </div>
+                            <div class="flex items-start text-xs">
+                                <span class="bg-gray-100 text-gray-600 px-2 py-0.5 rounded mr-2 shrink-0">施打位置</span>
+                                <span class="text-gray-500">全臉真皮層注射。</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 抗老極致肌活 -->
+                <div class="group bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 flex flex-col" data-category="hydro">
+                    <div class="relative h-56 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?q=80&w=2070&auto=format&fit=crop" alt="抗老肌活水光" class="w-full h-full object-cover transition duration-700 group-hover:scale-105">
+                        <span class="absolute top-4 left-4 bg-cyan-500 text-white text-xs px-3 py-1 rounded-full">韓妞水光</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h3 class="serif-title text-xl font-bold text-dark mb-2">抗老極致肌活水光</h3>
+                        <p class="text-gray-500 text-sm mb-4 line-clamp-3">複合生長因子與胜肽成分，活化細胞，刺激膠原蛋白再生，全方位對抗肌膚老化。</p>
+                        <div class="mt-auto space-y-3">
+                            <div class="flex items-start text-xs">
+                                <span class="bg-gray-100 text-gray-600 px-2 py-0.5 rounded mr-2 shrink-0">適合對象</span>
+                                <span class="text-gray-500">初老肌膚、缺乏彈性、光澤度下降者。</span>
+                            </div>
+                            <div class="flex items-start text-xs">
+                                <span class="bg-gray-100 text-gray-600 px-2 py-0.5 rounded mr-2 shrink-0">施打位置</span>
+                                <span class="text-gray-500">全臉真皮層注射。</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- === 營養點滴 (IV Drip) === -->
+                
+                <!-- 綜合營養點滴 -->
+                <div class="group bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 flex flex-col" data-category="iv">
+                    <div class="relative h-56 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?q=80&w=2030&auto=format&fit=crop" alt="綜合營養點滴" class="w-full h-full object-cover transition duration-700 group-hover:scale-105">
+                        <span class="absolute top-4 left-4 bg-green-500 text-white text-xs px-3 py-1 rounded-full">營養點滴</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h3 class="serif-title text-xl font-bold text-dark mb-2">綜合營養點滴</h3>
+                        <p class="text-gray-500 text-sm mb-4 line-clamp-3">含多種維生素與礦物質，提供身體基礎所需的均衡營養，幫助機能運作。</p>
+                        <div class="mt-auto space-y-3">
+                            <div class="flex items-start text-xs">
+                                <span class="bg-gray-100 text-gray-600 px-2 py-0.5 rounded mr-2 shrink-0">適合對象</span>
+                                <span class="text-gray-500">營養攝取不均、飲食失調、日常保養者。</span>
+                            </div>
+                            <div class="flex items-start text-xs">
+                                <span class="bg-gray-100 text-gray-600 px-2 py-0.5 rounded mr-2 shrink-0">施打位置</span>
+                                <span class="text-gray-500">靜脈點滴輸注。</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 活力滿滿點滴 -->
+                <div class="group bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 flex flex-col" data-category="iv">
+                    <div class="relative h-56 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1579165466991-467135ad3110?q=80&w=2070&auto=format&fit=crop" alt="活力點滴" class="w-full h-full object-cover transition duration-700 group-hover:scale-105">
+                        <span class="absolute top-4 left-4 bg-green-500 text-white text-xs px-3 py-1 rounded-full">營養點滴</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h3 class="serif-title text-xl font-bold text-dark mb-2">活力滿滿點滴</h3>
+                        <p class="text-gray-500 text-sm mb-4 line-clamp-3">高劑量維他命B群與C，能快速補充能量，消除身體疲勞，提升專注力。</p>
+                        <div class="mt-auto space-y-3">
+                            <div class="flex items-start text-xs">
+                                <span class="bg-gray-100 text-gray-600 px-2 py-0.5 rounded mr-2 shrink-0">適合對象</span>
+                                <span class="text-gray-500">經常熬夜、工作壓力大、容易疲倦者。</span>
+                            </div>
+                            <div class="flex items-start text-xs">
+                                <span class="bg-gray-100 text-gray-600 px-2 py-0.5 rounded mr-2 shrink-0">施打位置</span>
+                                <span class="text-gray-500">靜脈點滴輸注。</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 清血管三高點滴 -->
+                <div class="group bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 flex flex-col" data-category="iv">
+                    <div class="relative h-56 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1505576399279-565b52d4ac71?q=80&w=2070&auto=format&fit=crop" alt="清血管點滴" class="w-full h-full object-cover transition duration-700 group-hover:scale-105">
+                        <span class="absolute top-4 left-4 bg-green-500 text-white text-xs px-3 py-1 rounded-full">營養點滴</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h3 class="serif-title text-xl font-bold text-dark mb-2">清血管三高點滴</h3>
+                        <p class="text-gray-500 text-sm mb-4 line-clamp-3">添加銀杏等促進循環成分，幫助血液暢通，改善手腳冰冷與循環代謝問題。</p>
+                        <div class="mt-auto space-y-3">
+                            <div class="flex items-start text-xs">
+                                <span class="bg-gray-100 text-gray-600 px-2 py-0.5 rounded mr-2 shrink-0">適合對象</span>
+                                <span class="text-gray-500">外食族、三高風險族群、久坐循環差者。</span>
+                            </div>
+                            <div class="flex items-start text-xs">
+                                <span class="bg-gray-100 text-gray-600 px-2 py-0.5 rounded mr-2 shrink-0">施打位置</span>
+                                <span class="text-gray-500">靜脈點滴輸注。</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 護肝不過勞點滴 -->
+                <div class="group bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 flex flex-col" data-category="iv">
+                    <div class="relative h-56 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?q=80&w=2070&auto=format&fit=crop" alt="護肝點滴" class="w-full h-full object-cover transition duration-700 group-hover:scale-105">
+                        <span class="absolute top-4 left-4 bg-green-500 text-white text-xs px-3 py-1 rounded-full">營養點滴</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h3 class="serif-title text-xl font-bold text-dark mb-2">護肝不過勞點滴</h3>
+                        <p class="text-gray-500 text-sm mb-4 line-clamp-3">強化肝臟代謝解毒功能，幫助身體排出毒素，修復受損肝細胞。</p>
+                        <div class="mt-auto space-y-3">
+                            <div class="flex items-start text-xs">
+                                <span class="bg-gray-100 text-gray-600 px-2 py-0.5 rounded mr-2 shrink-0">適合對象</span>
+                                <span class="text-gray-500">應酬喝酒多、長期服藥、熬夜爆肝族。</span>
+                            </div>
+                            <div class="flex items-start text-xs">
+                                <span class="bg-gray-100 text-gray-600 px-2 py-0.5 rounded mr-2 shrink-0">施打位置</span>
+                                <span class="text-gray-500">靜脈點滴輸注。</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 美白點滴 -->
+                <div class="group bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 flex flex-col" data-category="iv">
+                    <div class="relative h-56 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1512413914633-b5043f4041ea?q=80&w=2057&auto=format&fit=crop" alt="美白點滴" class="w-full h-full object-cover transition duration-700 group-hover:scale-105">
+                        <span class="absolute top-4 left-4 bg-green-500 text-white text-xs px-3 py-1 rounded-full">營養點滴</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h3 class="serif-title text-xl font-bold text-dark mb-2">美白高單位點滴</h3>
+                        <p class="text-gray-500 text-sm mb-4 line-clamp-3">高單位維他命C與抗氧化成分，從體內抑制黑色素，達到全身性的亮白效果。</p>
+                        <div class="mt-auto space-y-3">
+                            <div class="flex items-start text-xs">
+                                <span class="bg-gray-100 text-gray-600 px-2 py-0.5 rounded mr-2 shrink-0">適合對象</span>
+                                <span class="text-gray-500">全身膚色暗沉、曬黑想快速白回來者。</span>
+                            </div>
+                            <div class="flex items-start text-xs">
+                                <span class="bg-gray-100 text-gray-600 px-2 py-0.5 rounded mr-2 shrink-0">施打位置</span>
+                                <span class="text-gray-500">靜脈點滴輸注。</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 瘦身點滴 -->
+                <div class="group bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 flex flex-col" data-category="iv">
+                    <div class="relative h-56 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?q=80&w=2070&auto=format&fit=crop" alt="瘦身點滴" class="w-full h-full object-cover transition duration-700 group-hover:scale-105">
+                        <span class="absolute top-4 left-4 bg-green-500 text-white text-xs px-3 py-1 rounded-full">營養點滴</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h3 class="serif-title text-xl font-bold text-dark mb-2">燃脂瘦身點滴</h3>
+                        <p class="text-gray-500 text-sm mb-4 line-clamp-3">添加左旋肉鹼等代謝成分，加速脂肪燃燒與新陳代謝，輔助體重管理。</p>
+                        <div class="mt-auto space-y-3">
+                            <div class="flex items-start text-xs">
+                                <span class="bg-gray-100 text-gray-600 px-2 py-0.5 rounded mr-2 shrink-0">適合對象</span>
+                                <span class="text-gray-500">代謝差易胖體質、正在減重或運動健身者。</span>
+                            </div>
+                            <div class="flex items-start text-xs">
+                                <span class="bg-gray-100 text-gray-600 px-2 py-0.5 rounded mr-2 shrink-0">施打位置</span>
+                                <span class="text-gray-500">靜脈點滴輸注。</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 膠原點滴 -->
+                <div class="group bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 flex flex-col" data-category="iv">
+                    <div class="relative h-56 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?q=80&w=2070&auto=format&fit=crop" alt="膠原點滴" class="w-full h-full object-cover transition duration-700 group-hover:scale-105">
+                        <span class="absolute top-4 left-4 bg-green-500 text-white text-xs px-3 py-1 rounded-full">營養點滴</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h3 class="serif-title text-xl font-bold text-dark mb-2">膠原蛋白點滴</h3>
+                        <p class="text-gray-500 text-sm mb-4 line-clamp-3">補充膠原蛋白生成所需原料，維持肌膚彈性與澎潤感，延緩老化。</p>
+                        <div class="mt-auto space-y-3">
+                            <div class="flex items-start text-xs">
+                                <span class="bg-gray-100 text-gray-600 px-2 py-0.5 rounded mr-2 shrink-0">適合對象</span>
+                                <span class="text-gray-500">肌膚鬆軟、缺乏彈性、乾燥細紋多者。</span>
+                            </div>
+                            <div class="flex items-start text-xs">
+                                <span class="bg-gray-100 text-gray-600 px-2 py-0.5 rounded mr-2 shrink-0">施打位置</span>
+                                <span class="text-gray-500">靜脈點滴輸注。</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 貴婦高階抗老點滴 -->
+                <div class="group bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 flex flex-col" data-category="iv">
+                    <div class="relative h-56 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?q=80&w=2070&auto=format&fit=crop" alt="抗老點滴" class="w-full h-full object-cover transition duration-700 group-hover:scale-105">
+                        <span class="absolute top-4 left-4 bg-yellow-500 text-white text-xs px-3 py-1 rounded-full">頂級保養</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h3 class="serif-title text-xl font-bold text-dark mb-2">貴婦高階抗老點滴</h3>
+                        <p class="text-gray-500 text-sm mb-4 line-clamp-3">頂級複合配方，全方位補充細胞所需營養，清除自由基，逆轉肌齡，維持青春活力。</p>
+                        <div class="mt-auto space-y-3">
+                            <div class="flex items-start text-xs">
+                                <span class="bg-gray-100 text-gray-600 px-2 py-0.5 rounded mr-2 shrink-0">適合對象</span>
+                                <span class="text-gray-500">熟齡肌膚、重視全身性抗老保養、追求極致狀態者。</span>
+                            </div>
+                            <div class="flex items-start text-xs">
+                                <span class="bg-gray-100 text-gray-600 px-2 py-0.5 rounded mr-2 shrink-0">施打位置</span>
+                                <span class="text-gray-500">靜脈點滴輸注。</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Consultation Section -->
+    <section class="relative py-24 bg-primary overflow-hidden" id="contact">
+        <div class="absolute inset-0 opacity-10 pattern-dots"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+            <h2 class="serif-title text-3xl md:text-4xl font-bold text-white mb-6">開始您的美麗旅程</h2>
+            <p class="text-white text-opacity-90 text-lg mb-10 max-w-2xl mx-auto font-light">
+                不確定哪種療程適合您？歡迎透過 LINE 預約，由專業醫師團隊為您進行一對一諮詢規劃。
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="#" class="bg-white text-primary font-bold px-8 py-4 rounded-full hover:bg-gray-100 transition shadow-lg flex items-center justify-center">
+                    <i class="fab fa-line text-2xl mr-2 text-green-500"></i> LINE 線上諮詢
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
+                <div class="col-span-1 md:col-span-1">
+                    <span class="serif-title text-2xl font-bold tracking-widest">春里美學</span>
+                    <p class="mt-4 text-gray-400 text-sm leading-loose">
+                        春里美學 chunli asthetic 致力於提供最先進的醫療美容技術，結合藝術美感與醫療專業，喚醒您與生俱來的光采。
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-6 text-primary">快速連結</h4>
+                    <ul class="space-y-3 text-sm text-gray-400">
+                        <li><a href="#about" class="hover:text-white transition">關於我們</a></li>
+                        <li><a href="#team" class="hover:text-white transition">醫療團隊</a></li>
+                        <li><a href="#services" class="hover:text-white transition">療程介紹</a></li>
+                        <li><a href="#faq" class="hover:text-white transition">常見問題</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-6 text-primary">熱門療程</h4>
+                    <ul class="space-y-3 text-sm text-gray-400">
+                        <li><a href="#" class="hover:text-white transition">皮秒雷射</a></li>
+                        <li><a href="#" class="hover:text-white transition">鳳凰電波</a></li>
+                        <li><a href="#" class="hover:text-white transition">韓妞水光</a></li>
+                        <li><a href="#" class="hover:text-white transition">精靈針</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-gray-500">
+                <p>&copy; 2025 Chunli Asthetic. All rights reserved.</p>
+                <div class="flex space-x-4 mt-4 md:mt-0">
+                    <a href="#" class="hover:text-white transition"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="hover:text-white transition"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="hover:text-white transition"><i class="fab fa-line"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Action Button -->
+    <a href="#contact" class="fixed bottom-6 right-6 bg-green-500 text-white p-4 rounded-full shadow-lg hover:bg-green-600 transition z-50 animate-bounce md:animate-none group flex items-center">
+        <i class="fab fa-line text-2xl"></i>
+        <span class="max-w-0 overflow-hidden group-hover:max-w-xs transition-all duration-500 ease-in-out whitespace-nowrap ml-0 group-hover:ml-2 text-sm font-bold">
+            預約諮詢
+        </span>
+    </a>
+
+    <!-- JavaScript for Interactivity -->
+    <script>
+        // Mobile Menu Toggle
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('active');
+            if (menu.style.maxHeight) {
+                menu.style.maxHeight = null;
+            } else {
+                menu.style.maxHeight = menu.scrollHeight + "px";
+            }
+        });
+
+        // Filter Logic
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const categoryOverview = document.getElementById('category-overview');
+        const serviceGrid = document.getElementById('service-grid');
+        const items = document.querySelectorAll('#service-grid > div');
+
+        // Helper function to trigger filter from category cards
+        window.filterByCategory = function(category) {
+            // Find the corresponding button and trigger click
+            const targetBtn = document.querySelector(`.filter-btn[data-category="${category}"]`);
+            if (targetBtn) {
+                targetBtn.click();
+                // Smooth scroll to filter bar
+                document.getElementById('filter-bar').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        };
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Remove active class from all
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-dark', 'text-white');
+                    b.classList.add('bg-white', 'text-gray-600');
+                });
+                // Add active class to clicked
+                btn.classList.remove('bg-white', 'text-gray-600');
+                btn.classList.add('bg-dark', 'text-white');
+
+                const category = btn.getAttribute('data-category');
+
+                if (category === 'all') {
+                    // Show Overview, Hide Grid
+                    serviceGrid.classList.add('hidden');
+                    serviceGrid.classList.remove('grid'); // Remove grid display
+                    categoryOverview.classList.remove('hidden');
+                    categoryOverview.classList.add('grid');
+                    categoryOverview.classList.add('fade-in');
+                } else {
+                    // Hide Overview, Show Grid with Filtered Items
+                    categoryOverview.classList.add('hidden');
+                    categoryOverview.classList.remove('grid');
+                    
+                    serviceGrid.classList.remove('hidden');
+                    serviceGrid.classList.add('grid'); // Add grid display
+                    serviceGrid.classList.add('fade-in');
+
+                    items.forEach(item => {
+                        if (item.getAttribute('data-category') === category) {
+                            item.style.display = 'flex'; 
+                            setTimeout(() => item.style.opacity = 1, 50);
+                        } else {
+                            item.style.display = 'none';
+                            item.style.opacity = 0;
+                        }
+                    });
+                }
+            });
+        });
+
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('shadow-md');
+                navbar.classList.replace('h-20', 'h-16');
+            } else {
+                navbar.classList.remove('shadow-md');
+                navbar.classList.replace('h-16', 'h-20');
+            }
+        });
+    </script>
+</body>
+</html>
